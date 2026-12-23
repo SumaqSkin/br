@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secretos tuyos y mios</title>
+  <style>
+    :root { color-scheme: light; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(255, 250, 250, .18), rgba(255, 250, 250, .52)),
+        url("assets/sakura-welcome.png") center 52% / cover no-repeat;
+      color: #654f52;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .access-card {
+      position: relative;
+      z-index: 2;
+      width: min(390px, calc(100% - 32px));
+      min-height: 440px;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding: 54px 38px 42px;
+      border: 1px solid rgba(255, 255, 255, .82);
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .72), rgba(255, 250, 250, .48)),
+        linear-gradient(145deg, #f7dddf, #ecd0d4);
+      box-shadow: 0 28px 70px rgba(145, 96, 106, .22), inset 0 0 30px rgba(255, 255, 255, .44);
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+
+    .access-card-inner { width: 100%; }
+
+    .flower { display: block; margin-bottom: 12px; color: #c88c99; font-size: 1.35rem; }
+
+    h1 {
+      margin: 0 0 10px;
+      color: #654f52;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 7vw, 2.15rem);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: #9b8587;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .9rem;
+      font-style: italic;
+    }
+
+    .password {
+      width: 100%;
+      height: 48px;
+      border: 1px solid rgba(255, 255, 255, .62);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .86);
+      color: #654f52;
+      font: 500 1rem "Segoe UI", sans-serif;
+      text-align: center;
+      outline: none;
+    }
+
+    .password:focus { border-color: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .18); }
+
+    .enter-button {
+      width: 100%;
+      height: 46px;
+      margin-top: 12px;
+      border: 1px solid rgba(255, 255, 255, .74);
+      border-radius: 999px;
+      background: rgba(255, 253, 252, .94);
+      color: #7f6658;
+      cursor: pointer;
+      font: 600 .72rem "Segoe UI", sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .error {
+      min-height: 18px;
+      margin: 10px 0 0;
+      color: #ad6170;
+      font-size: .76rem;
+    }
+
+    .success {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      place-items: center;
+      background:
+        linear-gradient(rgba(255, 250, 250, .16), rgba(255, 250, 250, .44)),
+        url("assets/sakura-welcome.png") center 52% / cover no-repeat;
+    }
+
+    .success.is-visible { display: grid; }
+
+    .secret-flowers {
+      position: fixed;
+      z-index: 1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .secret-flower {
+      position: absolute;
+      left: var(--left);
+      top: var(--top);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 65% 35% 65% 35%;
+      background: #efbdc7;
+      box-shadow:
+        calc(var(--size) * .72) 0 #f6d9de,
+        calc(var(--size) * .36) calc(var(--size) * .62) #eaaebb,
+        calc(var(--size) * .36) calc(var(--size) * -.62) #f8e4e6;
+      opacity: .92;
+      transform: rotate(var(--rotate));
+    }
+
+    .success-message {
+      width: min(760px, calc(100% - 32px));
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+      padding: 48px 64px;
+      border: 1px solid rgba(255, 255, 255, .82);
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .72), rgba(255, 250, 250, .48)),
+        linear-gradient(145deg, #f7dddf, #ecd0d4);
+      box-shadow: 0 28px 70px rgba(145, 96, 106, .22);
+      backdrop-filter: blur(8px);
+      color: #654f52;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(.9rem, 2.2vw, 1.15rem);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .success-message span {
+      display: block;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: justify;
+      text-align-last: left;
+    }
+
+    @media (max-width: 700px) {
+      .access-card { width: min(310px, calc(100% - 32px)); min-height: 390px; }
+      .access-card { padding: 48px 34px 38px; }
+      .success-message { width: min(560px, calc(100% - 24px)); min-height: 0; padding: 36px 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="secret-flowers" aria-hidden="true">
+    <span class="secret-flower" style="--left:7%;--top:12%;--size:13px;--rotate:18deg"></span>
+    <span class="secret-flower" style="--left:82%;--top:8%;--size:17px;--rotate:-24deg"></span>
+    <span class="secret-flower" style="--left:15%;--top:72%;--size:15px;--rotate:42deg"></span>
+    <span class="secret-flower" style="--left:88%;--top:68%;--size:12px;--rotate:12deg"></span>
+    <span class="secret-flower" style="--left:76%;--top:36%;--size:10px;--rotate:-10deg"></span>
+  </div>
+
+  <main class="access-card" id="access-card">
+    <div class="access-card-inner">
+      <span class="flower" aria-hidden="true">❀</span>
+      <h1>Secretos tuyos y míos</h1>
+      <p class="subtitle">Para mi pequeña niña</p>
+      <input class="password" id="password" type="password" autocomplete="off" placeholder="Escribe la contraseña">
+      <button class="enter-button" id="enter-button" type="button">Entrar</button>
+      <p class="error" id="error" role="alert"></p>
+    </div>
+  </main>
+
+  <section class="success" id="success" aria-live="polite">
+    <div class="success-message"><span>Bueno, quiero confesarte que me encantó sentir nuestros cuerpos juntos, ya sabes, cómo darnos amor, sentirnos, conocernos tanto de tantas formas que nosotros sabemos, poder echarme en tu pecho y hacer travesuras. Que confíes en mí significa mucho y, como te lo dije, a mí me encantas. Y si decides dar ese paso, también hay que hablarlo. Yo quiero, pero también pienso: ¿y si no estoy cómodo?
+
+Bueno, quiero agradecerte por confiar en mí, por cuidarme, por abrigarme en esos momentos, por darme esos pequeños ratos tan hermosos donde solo éramos tú y yo. Tu aroma tan dulce, tus ojos tan bellos, jsjs. Me enamoraste incluso más de lo que se podía cuando te entregaste poco a poco a mí.
+
+Confío en ti y deseo una vida para nosotros porque me mostraste cuánto confías en mí y te siento una extensión de mi ser que no quiero soltar.
+
+Te amo, me debes una noche, mi niñita. ❤️</span></div>
+  </section>
+
+  <script>
+    var password = document.getElementById("password");
+    var error = document.getElementById("error");
+    var success = document.getElementById("success");
+
+    function checkPassword() {
+      if (password.value.trim().toLowerCase() === "br17love") {
+        document.getElementById("access-card").hidden = true;
+        success.classList.add("is-visible");
+      } else {
+        error.textContent = "Esa contraseña no es correcta.";
+        window.setTimeout(function () {
+          window.location.href = "index.html";
+        }, 700);
+      }
+    }
+
+    document.getElementById("enter-button").addEventListener("click", checkPassword);
+    password.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") checkPassword();
+    });
+  </script>
+</body>
+</html>
